@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIGNUM TRANS – Preprava a manipulácia s drevom</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&display=swap" rel="stylesheet" />
+  <style>
+
+    /* Centrálne nastavenie pre všetky nadpisy sekcií */
+.section-header, 
+.gallery .section-inner > div:first-child,
+.how-it-works .container > div:first-child {
+    text-align: left !important;
+    padding-left: 20px; /* Tu nastavíš odsadenie od kraja, ktoré ti vyhovuje */
+    max-width: 1200px;
+    margin: 0 auto 50px auto; /* Vycentruje kontajner, ale text v ňom nechá vľavo */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Zjednotenie zeleného pásika (divideru) */
+.divider, 
+.section-header .divider {
+    margin-left: 0 !important;
+    margin-right: auto !important;
+    width: 60px;
+    height: 4px;
+    background: var(--lime);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+    
+    img, .gallery-photo, .about-img-wrap {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+/* --- OPRAVA GALÉRIE NA 2 STĹPCE --- */
+  .gallery .section-inner {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    justify-content: center !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+  }
+
+  .gallery-photo {
+    flex: 1 1 45% !important; /* Toto prinúti dve fotky sedieť vedľa seba */
+    min-width: 300px !important;
+    position: relative !important;
+    margin: 0 !important;
+  }
+
+  /* Posledná piata fotka sa roztiahne na celú šírku */
+  .gallery-photo:nth-child(5) {
+    flex: 1 1 95% !important;
+  }
+
+  .gallery-photo-img {
+    width: 100% !important;
+    height: 300px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:   #1a3d1f;
+      --moss:     #2d6a35;
+      --lime:     #6fcf3a;
+      --bark:     #7c4e28;
+      --sand:     #f5ede0;
+      --cream:    #fdfaf6;
+      --dark:     #111a12;
+      --mid:      #3a4f3c;
+      --text:     #2b2b2b;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    img { max-width: 100%; display: block; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(17, 26, 18, 0.96);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 64px;
+      border-bottom: 2px solid var(--lime);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      color: var(--white);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-logo span { color: var(--lime); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--lime); }
+
+    .nav-cta {
+      background: var(--lime);
+      color: var(--dark) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(111,207,58,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 80% at 10% 80%, rgba(45,106,53,0.2) 0%, transparent 60%),
+        linear-gradient(160deg, #0d1f0e 0%, #111a12 50%, #1a2a1c 100%);
+    }
+
+    /* SVG forest silhouette */
+    .hero-forest {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      opacity: 0.18;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-text {}
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(111,207,58,0.15);
+      border: 1px solid rgba(111,207,58,0.4);
+      color: var(--lime);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      line-height: 0.9;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span { color: var(--lime); }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      margin-bottom: 36px;
+      line-height: 1.5;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: var(--dark);
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(111,207,58,0.35);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat { }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--lime);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* Electric truck illustration */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: flex-end;
+    }
+
+    .truck-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(111,207,58,0.2);
+      border-radius: 16px;
+      padding: 28px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .truck-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(111,207,58,0.15), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .truck-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--lime);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .truck-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+
+    .electric-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: var(--lime);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 2px;
+      letter-spacing: 0.1em;
+    }
+
+    /* SVG truck */
+    .truck-svg-wrap {
+      margin: 12px 0;
+    }
+
+    /* ── SECTIONS BASE ── */
+    section { padding: 96px 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--moss);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      line-height: 1;
+      color: var(--forest);
+      margin-bottom: 20px;
+    }
+
+    .section-lead {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #555;
+      max-width: 640px;
+      line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    .divider {
+      width: 60px; height: 4px;
+      background: var(--lime);
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .wood-photo-placeholder {
+      background: linear-gradient(135deg, #3d2b1a 0%, #5a3820 40%, #7c5030 70%, #4a3020 100%);
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wood-photo-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 12px,
+        rgba(0,0,0,0.08) 12px,
+        rgba(0,0,0,0.08) 14px
+      );
+    }
+
+    .wood-label {
+      position: relative;
+      z-index: 1;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--lime);
+      color: var(--dark);
+      border-radius: 12px;
+      padding: 20px 24px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      box-shadow: 0 8px 24px rgba(111,207,58,0.3);
+      line-height: 1.3;
+    }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-icon {
+      width: 44px; height: 44px;
+      background: rgba(45,106,53,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+    }
+
+    .feature-text h4 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+
+    .feature-text p {
+      font-size: 0.875rem;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: var(--forest); }
+
+    .services .section-tag { color: var(--lime); opacity: 0.7; }
+    .services .section-title { color: var(--white); }
+    .services .section-lead { color: rgba(255,255,255,0.5); }
+    .services .divider { background: var(--lime); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 32px 28px;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      border-color: rgba(111,207,58,0.5);
+      transform: translateY(-4px);
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--lime);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon { font-size: 2.2rem; margin-bottom: 18px; }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime);
+      background: rgba(111,207,58,0.1);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    /* ── WHERE WE OPERATE ── */
+    .region { background: var(--sand); }
+
+    .region-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .region-map {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+    }
+
+    .map-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    /* SVG map of Slovakia */
+    .region-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .region-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(45,106,53,0.06);
+      border-radius: 10px;
+      border-left: 4px solid var(--moss);
+    }
+
+    .region-item.phase2 { border-left-color: var(--bark); opacity: 0.7; }
+
+    .region-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--moss);
+      flex-shrink: 0;
+    }
+
+    .region-item.phase2 .region-dot { background: var(--bark); }
+
+    .region-item-text { flex: 1; }
+    .region-item-text strong {
+      font-size: 0.9rem;
+      color: var(--forest);
+      display: block;
+    }
+
+    .region-item-text span {
+      font-size: 0.78rem;
+      color: #888;
+    }
+
+    .region-phase {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: var(--moss);
+      color: var(--white);
+    }
+
+    .region-item.phase2 .region-phase { background: var(--bark); }
+
+    /* ── CUSTOMERS ── */
+    .customers { background: var(--cream); }
+
+    .customers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .customer-card {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .customer-card:hover { transform: translateY(-6px); }
+
+    .customer-card-header {
+      padding: 36px 36px 28px;
+      position: relative;
+    }
+
+    .card-b2b .customer-card-header { background: var(--forest); }
+    .card-b2c .customer-card-header { background: var(--bark); }
+
+    .customer-card-header h3 {
+      font-size: 2rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .customer-card-header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .customer-badge {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+    }
+
+    .customer-card-body {
+      background: var(--white);
+      padding: 28px 36px 32px;
+    }
+
+    .customer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .customer-list li {
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .customer-list li::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      flex-shrink: 0;
+    }
+
+    /* ── PRICING ── */
+    .pricing { background: var(--dark); overflow: hidden; position: relative; }
+
+    .pricing::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(111,207,58,0.06), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .pricing .section-tag { color: var(--lime); opacity: 0.7; }
+    .pricing .section-title { color: var(--white); }
+    .pricing .section-lead { color: rgba(255,255,255,0.45); }
+    .pricing .divider { background: var(--lime); }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .price-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 32px 28px;
+      position: relative;
+    }
+
+    .price-card.highlight {
+      background: var(--moss);
+      border-color: var(--lime);
+    }
+
+    .price-card-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 10px;
+    }
+
+    .price-card.highlight .price-card-label { color: rgba(255,255,255,0.7); }
+
+    .price-card h3 {
+      font-size: 1.6rem;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--lime);
+      line-height: 1;
+      margin: 16px 0 8px;
+    }
+
+    .price-card.highlight .price-amount { color: var(--white); }
+
+    .price-unit {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 20px;
+    }
+
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-features li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .price-features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    /* Promo banner */
+    .promo-banner {
+      background: linear-gradient(135deg, #6fcf3a, #4da827);
+      border-radius: 16px;
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promo-banner::before {
+      content: '50%';
+      position: absolute;
+      right: 180px; top: -20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10rem;
+      color: rgba(0,0,0,0.07);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .promo-text h3 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .promo-text p {
+      font-size: 0.9rem;
+      color: rgba(0,0,0,0.6);
+    }
+
+    .promo-badge {
+      background: var(--dark);
+      color: var(--lime);
+      border-radius: 12px;
+      padding: 20px 28px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .promo-badge .big { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1; }
+    .promo-badge .small { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .promo-cta {
+      background: var(--dark);
+      color: var(--lime);
+      border-radius: 8px;
+      padding: 14px 28px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      display: inline-block;
+      transition: transform 0.2s;
+    }
+
+    .promo-cta:hover { transform: scale(1.03); }
+
+    /* ── CHARTS ── */
+    .charts { background: var(--cream); }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 20px;
+    }
+
+    .chart-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .chart-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      color: var(--forest);
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Bar chart */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bar-label {
+      font-size: 0.8rem;
+      color: #666;
+      width: 50px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 28px;
+      background: #f0f0f0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--dark);
+      transition: width 1s ease;
+    }
+
+    .bar-fill.revenue { background: linear-gradient(90deg, var(--moss), var(--lime)); }
+    .bar-fill.profit  { background: linear-gradient(90deg, var(--bark), #d4813a); }
+    .bar-fill.emp     { background: linear-gradient(90deg, #1a3d6a, #4a8fda); }
+
+    /* Donut chart */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .legend-dot {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Phase timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 8px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: 0;
+      width: 2px;
+      background: #e0e0e0;
+    }
+
+    .timeline-dot {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--moss);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+
+    .timeline-content {
+      padding-bottom: 24px;
+    }
+
+    .timeline-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      color: var(--lime);
+      letter-spacing: 0.06em;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    /* ── WHY US ── */
+    .why { background: var(--forest); }
+
+    .why .section-tag { color: var(--lime); opacity: 0.7; }
+    .why .section-title { color: var(--white); }
+    .why .section-lead { color: rgba(255,255,255,0.45); }
+    .why .divider { background: var(--lime); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      transition: background 0.3s;
+    }
+
+    .why-card:hover { background: rgba(111,207,58,0.07); }
+
+    .why-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      color: rgba(111,207,58,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .why-card h3 {
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .why-card p {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+
+    /* ── GALLERY (photo placeholders) ── */
+    .gallery { background: var(--sand); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 16px;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .gallery-photo {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .gp-1 { background: linear-gradient(135deg, #2d3a20, #4a6030); }
+    .gp-2 { background: linear-gradient(135deg, #3a2010, #6a3a1a); }
+    .gp-3 { background: linear-gradient(135deg, #1a2d3a, #2a4a5a); }
+    .gp-4 { background: linear-gradient(135deg, #2d1a3a, #4a2a5a); }
+    .gp-5 { background: linear-gradient(135deg, #3a3a20, #5a5a30); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay span {
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .gallery-tip {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.82rem;
+      color: #999;
+      font-style: italic;
+    }
+
+    /* ── CONTACT / CTA ── */
+    .contact { background: var(--dark); }
+
+    .contact .section-tag { color: var(--lime); opacity: 0.7; }
+    .contact .section-title { color: var(--white); }
+    .contact .divider { background: var(--lime); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 44px; height: 44px;
+      background: rgba(111,207,58,0.1);
+      border: 1px solid rgba(111,207,58,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-detail h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 4px;
+    }
+
+    .contact-detail p {
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 36px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: rgba(111,207,58,0.5);
+    }
+
+    .form-group select option { background: var(--dark); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      background: var(--lime);
+      color: var(--dark);
+      border: none;
+      border-radius: 8px;
+      padding: 14px 32px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .form-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a100b;
+      padding: 40px 5%;
+      border-top: 1px solid rgba(111,207,58,0.15);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo span { color: var(--lime); }
+
+    .footer-meta {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--lime); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up { animation: fadeUp 0.8s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.25s; }
+    .delay-3 { animation-delay: 0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 4%; }
+      .nav-links { gap: 16px; }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .about-grid,
+      .region-grid,
+      .contact-grid { grid-template-columns: 1fr; }
+      .services-grid,
+      .pricing-grid,
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .customers-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .promo-banner { flex-direction: column; text-align: center; }
+      .promo-banner::before { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 64px 4%; }
+      .services-grid,
+      .pricing-grid,
+      .why-grid { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav>
+    <div class="nav-logo">LIGNUM <span>TRANS</span></div>
+    <ul class="nav-links">
+      <li><a href="#o-nas">O nás</a></li>
+      <li><a href="#sluzby">Služby</a></li>
+      <li><a href="#region">Kde pôsobíme</a></li>
+      <li><a href="#zakaznici">Pre koho</a></li>
+      <li><a href="#cennik">Cenník</a></li>
+      <li><a href="#preco-my">Prečo my</a></li>
+      <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <svg class="hero-forest" viewBox="0 0 1400 200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <polygon points="0,200 60,80 120,200" fill="#2d6a35"/>
+      <polygon points="80,200 160,50 240,200" fill="#1a3d1f"/>
+      <polygon points="180,200 240,90 300,200" fill="#2d6a35"/>
+      <polygon points="260,200 340,40 420,200" fill="#3a7040"/>
+      <polygon points="360,200 420,75 480,200" fill="#1a3d1f"/>
+      <polygon points="440,200 520,55 600,200" fill="#2d6a35"/>
+      <polygon points="540,200 600,85 660,200" fill="#1a3d1f"/>
+      <polygon points="620,200 700,45 780,200" fill="#2d6a35"/>
+      <polygon points="720,200 780,70 840,200" fill="#3a7040"/>
+      <polygon points="800,200 880,50 960,200" fill="#1a3d1f"/>
+      <polygon points="900,200 960,80 1020,200" fill="#2d6a35"/>
+      <polygon points="980,200 1060,55 1140,200" fill="#1a3d1f"/>
+      <polygon points="1080,200 1140,75 1200,200" fill="#2d6a35"/>
+      <polygon points="1160,200 1240,45 1320,200" fill="#3a7040"/>
+      <polygon points="1260,200 1320,70 1400,200" fill="#1a3d1f"/>
+      <rect x="0" y="180" width="1400" height="20" fill="#1a3d1f"/>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-text fade-up">
+        <div class="hero-badge"> Lesná logistika / doprava · Trenčiansky kraj</div>
+        <h1>LIGNUM<br/><span>TRANS</span></h1>
+        <p class="hero-subtitle delay-1">Preprava a manipulácia s drevom.<br/>Spoľahlivá logistika pre lesy, píly aj domácnosti.</p>
+        <div class="hero-btns delay-2">
+          <a href="#kontakt" class="btn-primary">Nezávezná ponuka</a>
+          <a href="#sluzby" class="btn-outline">Naše služby</a>
+        </div>
+        <div class="hero-stats delay-3">
+          <div class="stat">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Kamiony<br/>v prevádzke</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Elektrické<br/>vozidlo</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">50%</div>
+            <div class="stat-label">Zľava pre<br/>nových klientov</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <!-- Electric truck card -->
+        <div class="truck-card">
+          <span class="electric-badge"></span>
+          <div class="truck-label">  Elektrický ťahač</div>
+          <div class="truck-svg-wrap">
+            <img src="img/zvaznica.jpg.png" alt="Elektrický tahač" style="width: 100%; height: auto; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--lime);">
+          </div>
+          <div class="truck-desc">Elektrický ťahač s hydraulickou rukou · Tichý, bezémisný, ideálny pre lokálne trasy</div>
+        </div>
+
+        <div class="truck-card">
+          <div class="truck-label">Hydraulická ruka  Manipulácia s drevom</div>
+          <img src="img/ruka.jpg.png" alt="Hydraulická ruka v akcii" style="width: 100%; height: auto; border-radius: 12px; margin: 15px 0; border: 1px solid var(--lime);">
+          <div class="truck-desc">Nakládka a vykládka dreva priamo na mieste · Bez potreby externej techniky · Rýchlo a bezpečne</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ O NÁS ══════════ -->
+  <section class="about" id="o-nas">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <div class="section-tag">O spoločnosti</div>
+          <div class="divider"></div>
+          <h2 class="section-title">LIGNUM TRANS,<br/>s.r.o.</h2>
+          <p class="section-lead">
+            Slovenská prepravná spoločnosť špecializujúca sa na logistiku dreva. Názov pochádza z latinského <em>lignum</em> – drevo. Sídlime v Bošáci, Trenčiansky kraj, kde má spracovanie dreva dlhú tradíciu a je neodedelitelnou súčasťou daného regíona.
+          </p>
+          <div class="about-features">
+            <div class="feature-item">
+              
+              <div class="feature-text">
+                <h4>Skúsenosti z praxe</h4>
+                <p>Naši zakladatelia MXXXXX KXXXX a SXXXXX PXXXXXX majú rokmi overené skúsenosti z práce na pile, spracovania dreva a logistiky.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+             
+              <div class="feature-text">
+                <h4>Ekologická vízia</h4>
+                <p>Prevádzkujeme elektrický kamión a do budúcna plánujeme plne elektrickú flotilu s vlastnou nabíjacou stanicou prístupnou verejnosti.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+             
+              <div class="feature-text">
+                <h4>Osobný prístup</h4>
+                <p>Každý zákazník je pre nás priorita. Flexibilné termíny, individuálne ceny, dlhodobé vzťahy a jednoduchý systém objednávok.</p>
+              </div>
+            </div>
+            <div class="feature-item">
+              
+              <div class="feature-text">
+                <h4>Spoľahlivosť</h4>
+                <p>Pravidelné STK a servisné prehliadky, dodržiavanie prepravných noriem STN, písomné zmluvy so zákazníkmi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+       <div class="about-img-wrap">
+    <img src="img/praca.jpg.png" alt="Práca v teréne" class="gallery-photo-img">
+    <div class="about-accent">
+        Trenčiansky kraj<br>
+        Pohoria Inovec<br>
+        &amp; Biele Karpaty
+    </div>
+</div>
+</div>
+    
+    </div>
+</div> 
+          </div>
+          <div class="about-accent">
+            Trenčiansky kraj<br/>
+            Pohoria Inovec<br/>
+            &amp; Biele Karpaty
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SLUŽBY ══════════ -->
+  <section class="services" id="sluzby">
+    <div class="section-inner">
+      <div class="section-tag">Čo robíme</div>
+      <div class="divider"></div>
+      <h2 class="section-title">NAŠE SLUŽBY</h2>
+      <p class="section-lead">Komplexná logistika v celom hodnotovom reťazci dreva – od lesa až po dvere zákazníka v tej najlepšej kvalite.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          
+          <h3>Preprava guľatiny a reziva</h3>
+          <p>Nákladná cestná preprava dreva z lesných porastov ku spracovateľom – pilám, papierňam a prekladiskám. Kamióny s hydraulickou rukou.</p>
+          <span class="service-tag">B2B · Lesy SR · Píly</span>
+        </div>
+        <div class="service-card">
+          <h3>Prekladanie kamión–vlak</h3>
+          <p>Efektívne prekladanie drevnej hmoty na prekladiskách v Trenčianskom kraji. Napojenie na železničnú sieť pre diaľkové prepravy.</p>
+          <span class="service-tag">Logistika · Prekladiská</span>
+        </div>
+        <div class="service-card">
+          <h3>Rozvoz palivového dreva</h3>
+          <p>Dovoz palivového dreva priamo ku vám domov alebo do obce. Spoľahlivý termín, presné množstvo, hydraulické vyloženie na mieste.</p>
+          <span class="service-tag">B2C · Domácnosti · Obce</span>
+        </div>
+        <div class="service-card">
+          <h3>Manipulácia s drevom</h3>
+          <p>Nakládka a vykládka dreva pomocou hydraulickej ruky priamo v lese, na pile alebo na dvore zákazníka – bez externej techniky s možnosťou spetného odvozu z píli.</p>
+          <span class="service-tag">Hydraulická ruka</span>
+        </div>
+        <div class="service-card">
+           <h3>Preprava drevnej štiepky</h3>
+          <p>Perspektívna služba pre teplárne a bioenergiu. Rastúci dopyt po štiepke pre obnoviteľné zdroje energie – sme pripravení rásť s trhom.</p>
+          <span class="service-tag">Budúcnosť · Teplárne</span>
+        </div>
+        <div class="service-card">
+          <h3>Nabíjacia stanica</h3>
+          <p>Plánovaná vlastná nabíjacia stanica pre elektromobily, prístupná verejnosti. Ďalší zdroj príjmov a podpora rozviajúcej elektromobility v regióne.</p>
+          <span class="service-tag">2028+ · Plán</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ KDE PÔSOBÍME ══════════ -->
+  <section class="region" id="region">
+    <div class="section-inner">
+      <div class="region-grid">
+        <div>
+          <div class="section-tag">Miesto posobenia</div>
+          <div class="divider"></div>
+          <h2 class="section-title">KDE PÔSOBÍME</h2>
+          <p class="section-lead">Primárne pôsobíme v Trenčianskom kraji, bohatom na lesný potenciál. Postupne expandujeme na západ a stred Slovenska.</p>
+          <div class="region-list">
+            <div class="region-item">
+              <div class="region-dot"></div>
+              <div class="region-item-text">
+                <strong>Trenčiansky kraj</strong>
+                <span>Pohoria Inovec a Biele Karpaty · Lesy, píly, prekladiská</span>
+              </div>
+              <div class="region-phase">Fáza 1</div>
+            </div>
+            <div class="region-item">
+              <div class="region-dot"></div>
+              <div class="region-item-text">
+                <strong>Trenčín a okolie</strong>
+                <span>Centrum logistiky · Prekladiská kamión–vlak</span>
+              </div>
+              <div class="region-phase">Fáza 1</div>
+            </div>
+            <div class="region-item">
+              <div class="region-dot"></div>
+              <div class="region-item-text">
+                <strong>Bošáca a okolie</strong>
+                <span>Sídlo firmy · Lokálna komunita · Rozvoz palivového dreva</span>
+              </div>
+              <div class="region-phase">Fáza 1</div>
+            </div>
+            <div class="region-item phase2">
+              <div class="region-dot"></div>
+              <div class="region-item-text">
+                <strong>Západné Slovensko</strong>
+                <span>Plánovaná expanzia od roku 2028</span>
+              </div>
+              <div class="region-phase">Fáza 2</div>
+            </div>
+            <div class="region-item phase2">
+              <div class="region-dot"></div>
+              <div class="region-item-text">
+                <strong>Stredné Slovensko</strong>
+                <span>Plánovaná expanzia od roku 2028 · Papierne Ružomberok</span>
+              </div>
+              <div class="region-phase">Fáza 2</div>
+            </div>
+          </div>
+        </div>
+        <div class="region-map">
+          <div class="map-title"> Pokrytie – Slovensko</div>
+          <!-- SVG sketch map of Slovakia with Trenčín highlighted -->
+          <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;border-radius:10px;background:#f0f4ec;">
+            <!-- Slovakia rough outline -->
+            <path d="M20,90 L40,70 L80,60 L130,55 L170,50 L210,48 L250,52 L290,58 L330,65 L370,80 L385,100 L375,120 L350,135 L310,145 L270,148 L230,150 L200,155 L170,145 L140,140 L110,138 L80,130 L50,120 L25,110 Z"
+              fill="#d9e8d4" stroke="#a0c49a" stroke-width="2"/>
+            <!-- Trenčiansky kraj highlight -->
+            <path d="M110,70 L145,60 L175,62 L180,80 L175,105 L155,118 L130,115 L105,100 L100,82 Z"
+              fill="rgba(45,106,53,0.4)" stroke="#2d6a35" stroke-width="2"/>
+            <!-- City dot - Trenčín -->
+            <circle cx="145" cy="85" r="6" fill="#2d6a35"/>
+            <circle cx="145" cy="85" r="10" fill="rgba(45,106,53,0.25)"/>
+            <circle cx="145" cy="85" r="14" fill="rgba(45,106,53,0.1)"/>
+            <!-- Label -->
+            <text x="160" y="82" font-family="'Barlow',sans-serif" font-size="11" font-weight="700" fill="#1a3d1f">Trenčín</text>
+            <text x="155" y="95" font-family="'Barlow',sans-serif" font-size="8" fill="#2d6a35"></text>
+            <!-- Bošáca -->
+            <circle cx="128" cy="98" r="4" fill="#6fcf3a"/>
+            <text x="100" y="112" font-family="'Barlow',sans-serif" font-size="9" fill="#1a3d1f">Bošáca</text>
+            <!-- Ružomberok -->
+            <circle cx="270" cy="95" r="4" fill="#7c4e28"/>
+            <text x="244" y="88" font-family="'Barlow',sans-serif" font-size="9" fill="#5a3618">Ružomberok</text>
+            <!-- Bratislava -->
+            <circle cx="45" cy="118" r="3" fill="#999"/>
+            <text x="28" y="132" font-family="'Barlow',sans-serif" font-size="8" fill="#888">Bratislava</text>
+            <!-- Legenda -->
+            <rect x="250" y="150" width="12" height="12" rx="2" fill="rgba(45,106,53,0.4)" stroke="#2d6a35" stroke-width="1"/>
+            <text x="266" y="161" font-family="'Barlow',sans-serif" font-size="9" fill="#555">Fáza 1</text>
+            <rect x="315" y="150" width="12" height="12" rx="2" fill="rgba(124,78,40,0.25)" stroke="#7c4e28" stroke-width="1"/>
+            <text x="331" y="161" font-family="'Barlow',sans-serif" font-size="9" fill="#555">Fáza 2</text>
+          </svg>
+          <p style="font-size:0.78rem;color:#999;margin-top:12px;text-align:center;">Trenčiansky kraj → západ a stred SR (2028+)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PRE KOHO ══════════ -->
+  <section class="customers" id="zakaznici">
+    <div class="section-inner">
+      <div class="section-tag">Cieľové skupiny</div>
+      <div class="divider"></div>
+      <h2 class="section-title">PRE KOHO PRACUJEME</h2>
+      <p class="section-lead">Obsluhujeme firemných zákazníkov (B2B) aj súkromné osoby a domácnosti (B2C).</p>
+      <div class="customers-grid">
+        <!-- B2B -->
+        <div class="customer-card card-b2b">
+          <div class="customer-card-header">
+            <span class="customer-badge">B2B</span>
+            <h3>KORPORÁCIE A FIRMY</h3>
+            <p>Preprava pre lesnú správu, píly, papierňe a drevospracujúce prevádzky. Rámcové zmluvy, fakturácia, spoľahlivé termíny.</p>
+          </div>
+          <div class="customer-card-body">
+            <ul class="customer-list">
+              <li><strong>Lesy SR</strong> – preprava guľatiny z ťažbových lokalít, prekladanie na prekladiskách</li>
+              <li><strong>Papierne Ružomberok</strong> – pravidelná preprava drevnej hmoty na dlhé trasy</li>
+              <li><strong>Súkromné píly a gátry</strong> –  rámcové zmluvy, flexibilné termíny</li>
+              <li><strong>Teplárne a bioenergiu</strong> – doprava drevnej štiepky (budúca perspektíva)</li>
+              <li><strong>Lesné správy </strong> – spolupráca pri ťažbe a odvode dreva z lesa</li>
+              <li><strong>Urbárska obec Bošáca</strong> – komplexná starostlivosť o odvoz dreva z lesa</li>
+            </ul>
+          </div>
+        </div>
+        <!-- B2C -->
+        <div class="customer-card card-b2c">
+          <div class="customer-card-header">
+            <span class="customer-badge">B2C</span>
+            <h3>SÚKROMNÍCI A DOMÁCNOSTI</h3>
+            <p>Rozvoz palivového dreva priamo k vám domov. Osobný prístup, hydraulické vyloženie na mieste, férová cena.</p>
+          </div>
+          <div class="customer-card-body">
+            <ul class="customer-list">
+              <li><strong>Rodinné domy</strong> – palivové drevo dovezené a vyložené priamo na váš dvor</li>
+              <li><strong>Obce a bytové domy</strong> – zásobovanie komunitných kotolní a priestorov</li>
+              <li><strong>Chaty a rekreačné objekty</strong> – zásobovanie dreva aj do vzdialených lokalít</li>
+              <li><strong>Malí vlastníci lesov</strong> – pomoc s odvozom vlastného dreva z lesa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works" style="padding: 100px 20px; background-color: var(--white); position: relative; overflow: hidden;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        
+       <div style="text-align: left; margin-bottom: 60px;">
+    <span style="color: var(--lime); font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">LOGISTICKÝ PROCES</span>
+    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 3.5rem); color: var(--forest); margin: 10px 0;">CESTA VÁŠHO DREVA</h2>
+    <div style="width: 60px; height: 4px; background: var(--lime); margin: 10px 0;"></div>
+</div>
+
+        <div class="process-wrapper" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; position: relative;">
+            
+            <div class="step-card" style="background: var(--cream); padding: 40px 30px; border-radius: 15px; position: relative; transition: transform 0.3s ease; border-bottom: 5px solid var(--forest);">
+                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(102, 207, 58, 0.2); position: absolute; top: 10px; right: 20px;"></div>
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--forest); margin-bottom: 15px;">DOPYT A NACENENIE</h3>
+                <p style="color: var(--text); line-height: 1.6; font-size: 0.95rem;">Kontaktujete nás s požiadavkou. Na základe objemu dreva a vzdialenosti pripravíme cenovú ponuku, a informujeme vás o dostupných termínoch.</p>
+            </div>
+
+            <div class="step-card" style="background: var(--cream); padding: 40px 30px; border-radius: 15px; position: relative; transition: transform 0.3s ease; border-bottom: 5px solid var(--lime);">
+                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(102, 207, 58, 0.2); position: absolute; top: 10px; right: 20px;"></div>
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--forest); margin-bottom: 15px;">PLÁNOVANIE TRASY</h3>
+                <p style="color: var(--text); line-height: 1.6; font-size: 0.95rem;">Vyberieme najvhodnejšiu techniku a naplánujeme optimálnu trasu z lesa či píly, aby sme dodržali dohodnuté termíny.</p>
+            </div>
+
+            <div class="step-card" style="background: var(--cream); padding: 40px 30px; border-radius: 15px; position: relative; transition: transform 0.3s ease; border-bottom: 5px solid var(--forest);">
+                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(102, 207, 58, 0.2); position: absolute; top: 10px; right: 20px;"></div>
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--forest); margin-bottom: 15px;">NÁKLADKA A TRANSPORT</h3>
+                <p style="color: var(--text); line-height: 1.6; font-size: 0.95rem;">Naši skúsení vodiči zabezpečia bezpečnú nakládku hydraulickou rukou a profesionálnu prepravu aj v náročnom teréne.</p>
+            </div>
+
+            <div class="step-card" style="background: var(--cream); padding: 40px 30px; border-radius: 15px; position: relative; transition: transform 0.3s ease; border-bottom: 5px solid var(--lime);">
+                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(102, 207, 58, 0.2); position: absolute; top: 10px; right: 20px;"></div>
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--forest); margin-bottom: 15px;">DODANIE A PREVZATIE</h3>
+                <p style="color: var(--text); line-height: 1.6; font-size: 0.95rem;">Drevo vyložíme na určenom mieste, skontrolujeme množstvo a odovzdáme potrebnú dokumentáciu k preprave.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+  <!-- ══════════ CENNÍK ══════════ -->
+  <section class="pricing" id="cennik">
+    <div class="section-inner">
+      <div class="section-tag">Ceny</div>
+      <div class="divider"></div>
+      <h2 class="section-title">CENNÍK SLUŽIEB</h2>
+      <p class="section-lead">Ceny sú stanovené individuálne podľa vzdialenosti, objemu a druhu zákazníka. Kontaktujte nás pre presný výpočet.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-card-label">Korporácie · B2B</div>
+          <h3>Preprava guľatiny</h3>
+          <div class="price-amount">Individuálna (fix- m³/8€) </div>
+          <div class="price-unit">cena podľa km × m³ · rámcová zmluva</div>
+          <ul class="price-features">
+            <li>Preprava z lesa na píly a prekladiská</li>
+            <li>Fakturácia na firmu s DPH</li>
+            <li>Rámcové zmluvy s objemovými zľavami</li>
+            <li>Hydraulická nakládka a vykládka</li>
+            <li>Elektronická evidencia a prepravné listy</li>
+          </ul>
+        </div>
+        <div class="price-card highlight">
+          <div class="price-card-label">Súkromníci</div>
+          <h3>Palivové drevo – rozvoz</h3>
+          <div class="price-amount">Individuálna (fix- m³/9€)</div>
+          <div class="price-unit">cena podľa vzdialenosti a objemu (prm / m³)</div>
+          <ul class="price-features">
+            <li>Dovoz priamo k vám domov</li>
+            <li>Hydraulické vyloženie na mieste</li>
+            <li>Rôzne druhy dreva (podľa dohody)</li>
+            <li>Flexibilné termíny aj cez víkend</li>
+            <li>50% zľava pre nových zákazníkov</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-card-label">Špeciálne</div>
+          <h3>Manipulácia a prekladanie</h3>
+          <div class="price-amount">Individuálna</div>
+          <div class="price-unit">hodinová sadzba alebo paušál</div>
+          <ul class="price-features">
+            <li>Nakládka a vykládka hydraulikou</li>
+            <li>Prekladanie kamión–vlak</li>
+            <li>Bez potreby externej techniky</li>
+            <li>Rýchle a bezpečné</li>
+            
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROMO BANNER – 50% ZĽAVA -->
+      <div class="promo-banner">
+        <div class="promo-text">
+          <h3>ŠTARTOVACIA AKCIA PRE NOVÝCH ZÁKAZNÍKOV</h3>
+          <p>Chcete vyskúšať naše služby? Prvá jazda je u nás pre súkromníkov za polovičnú cenu. Žiadne podmienky, žiadne skryté poplatky – len transparentná ukážka našej kvality.</p>
+        </div>
+        <div class="promo-badge">
+          <div class="big">50<span style="font-size:2rem;">%</span></div>
+          <div class="small">Zľava na 1. jazdu</div>
+        </div>
+        <a href="#kontakt" class="promo-cta">Zavolajte nám →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ GRAFY / VÝHĽAD ══════════ -->
+  <section class="charts" id="vyhladsk">
+    <div class="section-inner">
+      <div class="section-tag">Výhľad a smerovanie</div>
+      <div class="divider"></div>
+      <h2 class="section-title">RAST A ROZVOJ</h2>
+      <p class="section-lead">Stabilný rast tržieb, plánovaná expanzia vozidlového parku a prechod na elektrickú flotilu. Sme tu dlhodobo a chcem to robiť udržatelne.</p>
+      <div class="charts-grid">
+
+       
+
+        
+
+        <!-- Štruktúra tržieb + Timeline -->
+        <div class="chart-box">
+          <div class="chart-title"> Štruktúra zákazníkov </div>
+          <div class="donut-wrap">
+            <svg viewBox="0 0 130 130" width="130" height="130" xmlns="http://www.w3.org/2000/svg">
+              <!-- B2B 72.7% -->
+              <circle r="50" cx="65" cy="65" fill="transparent"
+                stroke="#2d6a35" stroke-width="28"
+                stroke-dasharray="228 314"
+                stroke-dashoffset="0"
+                transform="rotate(-90 65 65)"/>
+              <!-- B2C 18.2% -->
+              <circle r="50" cx="65" cy="65" fill="transparent"
+                stroke="#6fcf3a" stroke-width="28"
+                stroke-dasharray="57 314"
+                stroke-dashoffset="-228"
+                transform="rotate(-90 65 65)"/>
+              <!-- Ostatné 9.1% -->
+              <circle r="50" cx="65" cy="65" fill="transparent"
+                stroke="#7c4e28" stroke-width="28"
+                stroke-dasharray="29 314"
+                stroke-dashoffset="-285"
+                transform="rotate(-90 65 65)"/>
+              <text x="65" y="60" text-anchor="middle" font-family="'Bebas Neue',sans-serif" font-size="15" fill="#1a3d1f">Vyťaženosť</text>
+              <text x="65" y="75" text-anchor="middle" font-family="'Barlow',sans-serif" font-size="12" fill="#888"> sektoru</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#2d6a35;"></div>
+                <span><strong>B2B preprava</strong> – 73 %<br/><small style="color:#aaa;"></small></span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#6fcf3a;"></div>
+                <span><strong>Palivové drevo</strong> – 17 %<br/><small style="color:#aaa;"></small></span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:#7c4e28;"></div>
+                <span><strong>Manipulácia</strong> – 10 %<br/><small style="color:#aaa;"></small></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-title" style="margin-top:28px;"> Plánovaný rozvoj</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot">26</div>
+              <div class="timeline-content">
+                <div class="timeline-year">2026 – Štart</div>
+                <div class="timeline-desc">2 kamiony, Trenčiansky kraj, stabilizácia prevádzky</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">27</div>
+              <div class="timeline-content">
+                <div class="timeline-year">2027 – Expanzia I</div>
+                <div class="timeline-desc"> 1–2 noví vodiči, rozšírenie zákazníckej základne, zmuluvy so spolupracujúcimi spoločnostami</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot">28</div>
+              <div class="timeline-content">
+                <div class="timeline-year">2028+ – Elektrická flotila</div>
+                <div class="timeline-desc">3+ vozidlá, vlastná nabíjacia stanica, západ a stred SR, rozšírenie lesných prác s drevom</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PREČO NÁS ══════════ -->
+  <section class="why" id="preco-my">
+    <div class="section-inner">
+      <div class="section-tag">Naše výhody</div>
+      <div class="divider"></div>
+      <h2 class="section-title">PREČO SI VYBRAŤ PRÁVE NÁS</h2>
+      <p class="section-lead">Kombinujeme lokálnu znalosť, ekologickú víziu a osobný prístup k zákazníkovi.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num"></div>
+          <h3>EKOLOGICKÁ FLOTILA</h3>
+          <p>Elektrický kamión znižuje emisie a prevádzkové náklady. Proaktívne plníme európsku legislatívu o nízkoemisných vozidlách – ešte pred jej platnosťou.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num"></div>
+          <h3>LOKÁLNA ZNALOSŤ</h3>
+          <p>Poznáme každú lesnú cestu, prekladisko a partnerský subjekt v Trenčianskom kraji. Táto znalosť znamená rýchlejšie, lacnejšie a bezpečnejšie trasy.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num"></div>
+          <h3>HYDRAULICKÁ RUKA</h3>
+          <p>Obe naše vozidlá sú vybavené hydraulickými rukami. Nakládka aj vykládka priamo na mieste – bez externej techniky, bez čakania, bez extra nákladov.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num"></div>
+          <h3>FLEXIBILITA</h3>
+          <p>Prispôsobíme termín, trasu a cenu vašim potrebám. Nie sme len čísla v systéme – sme váš partner, ktorý si vie poradiť aj s neštandardnými požiadavkami.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num"></div>
+          <h3>50% ZĽAVA NA ŠTART</h3>
+          <p>Pre každého nového súkromného zákazníka ponúkame prvú jazdu za polovičnú cenu. Žiadne podmienky – len naša dôvera vo vlastnú kvalitu, ktorú vám chceme ukázať.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num"></div>
+          <h3>DLHODOBÁ VÍZIA</h3>
+          <p>Naším cieľom je stať sa lídrom v ekologickej preprave dreva v regióne. Investujeme do budúcnosti – vlastná nabíjacia stanica, elektrická flotila.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ GALÉRIA ══════════ -->
+  <section class="gallery" id="galeria" style="display: block; clear: both; padding: 60px 0; background: #ffffff;">
+    <div class="section-inner" style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        
+     <div style="width: 100%; text-align: left; margin-bottom: 50px;">
+    <span style="color: var(--lime); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; display: block;">FOTOGALÉRIA</span>
+    
+    <div style="width: 60px; height: 4px; background: var(--lime); margin: 10px 0;"></div>
+    
+    <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 3.5rem); color: var(--forest); margin: 0;">NAŠE VOZIDLÁ A PRÁCA</h2>
+</div>
+
+        <div style="flex: 0 1 45%; min-width: 300px; max-width: 580px; height: 350px; overflow: hidden; border-radius: 15px;">
+            <img src="img/kamion-cesta.jpg.png" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <div style="flex: 0 1 45%; min-width: 300px; max-width: 580px; height: 350px; overflow: hidden; border-radius: 15px;">
+            <img src="img/ruka.jpg.png" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <div style="flex: 0 1 45%; min-width: 300px; max-width: 580px; height: 350px; overflow: hidden; border-radius: 15px;">
+            <img src="img/zvaznica.jpg.png" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <div style="flex: 0 1 45%; min-width: 300px; max-width: 580px; height: 350px; overflow: hidden; border-radius: 15px;">
+            <img src="img/drevo.jpg.png" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <div style="flex: 0 1 45%; min-width: 300px; max-width: 580px; height: 350px; overflow: hidden; border-radius: 15px;">
+            <img src="img/kamion-nabijanie.jpg.png" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+    </div> </section> <div style="clear: both;"></div> ```
+
+
+  <!-- ══════════ KONTAKT ══════════ -->
+  <section class="contact" id="kontakt">
+    <div class="section-inner">
+      <div class="section-tag">Kontakt</div>
+      <div class="divider"></div>
+      <h2 class="section-title">KONTAKTUJTE NÁS</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-detail">
+              <h4>Sídlo</h4>
+              <p>Bošáca XX, 913 07<br/>Trenčiansky kraj, Slovensko</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-detail">
+              <h4>Telefón</h4>
+              <p>+421 XXX XXX XXX</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-detail">
+              <h4>E-mail</h4>
+              <p>info@lignumtrans.sk</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div class="contact-detail">
+              <h4>Pracovná doba</h4>
+              <p>Po–Pi: 07:00 – 17:00<br/>So-Ne: podľa dohody</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <div class="contact-detail">
+              <h4>Sociálne siete</h4>
+              <p>Instagram · Facebook<br/>@lignumtrans</p>
+            </div>
+          </div>
+          <div style="padding:20px;background:rgba(111,207,58,0.08);border:1px solid rgba(111,207,58,0.2);border-radius:12px;margin-top:8px;">
+            <p style="color:var(--lime);font-family:'Bebas Neue',sans-serif;font-size:1.1rem;margin-bottom:6px;"> NEZABUDNITE NA ZĽAVU</p>
+            <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;line-height:1.5;">Pre nových súkromných zákazníkov ponúkame <strong style="color:var(--lime);">50% zľavu na prvú jazdu</strong>. Spomeňte to pri kontaktovaní.</p>
+          </div>
+        </div>
+        <div class="contact-form">
+          <h3 style="font-size:1.5rem;color:var(--white);margin-bottom:24px;">Nezávezný dopyt</h3>
+          <div class="form-group">
+            <label>Vaše meno *</label>
+            <input type="text" placeholder="Meno a priezvisko / Firma"/>
+          </div>
+          <div class="form-group">
+            <label>Telefón alebo e-mail *</label>
+            <input type="text" placeholder="+421 ... / email@example.sk"/>
+          </div>
+          <div class="form-group">
+            <label>Typ zákazníka</label>
+            <select>
+              <option>Súkromná osoba – palivové drevo</option>
+              <option>Firma / Lesy SR / Píla</option>
+              <option>Obec alebo bytový dom</option>
+              <option>Iné</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Správa</label>
+            <textarea placeholder="Opíšte čo potrebujete – objem dreva, trasa, termín..."></textarea>
+          </div>
+          <button class="form-submit">ODOSLAŤ DOPYT →</button>
+          <p style="font-size:0.75rem;color:rgba(255,255,255,0.25);margin-top:12px;text-align:center;">Odpovieme do 24 hodín · Bez záväzkov</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">LIGNUM <span>TRANS</span></div>
+      <div class="footer-meta">
+        © 2026 LIGNUM TRANS, s.r.o. · IČO: XXXXXXXX<br/>
+        Bošáca XX, 913 07 · Trenčiansky kraj
+      </div>
+      <ul class="footer-links">
+        <li><a href="#o-nas">O nás</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#cennik">Cenník</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const el = document.querySelector(a.getAttribute('href'));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Animate bars on scroll
+    const bars = document.querySelectorAll('.bar-fill');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.width = entry.target.style.width;
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(b => {
+      const target = b.style.width;
+      b.style.width = '0';
+      setTimeout(() => { b.style.width = target; }, 200);
+      observer.observe(b);
+    });
+
+    // Nav active state on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current
+          ? 'var(--lime)' : '';
+      });
+    });
+  </script>
+  
+</body>
+</html>
